@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>A positive-density spectral set for the common-divisor graph</title>
+<style>
+@page {size:A4; margin:0}
+* {box-sizing:border-box}
+html,body {margin:0; background:#e6e8e8; color:#192c31}
+.sheet {width:210mm; min-height:297mm; margin:12px auto; background:white; padding:16mm 21mm 14mm; display:flex; flex-direction:column}
+header,footer {font:9pt Arial,sans-serif; color:#3a5d61; display:flex; justify-content:space-between; align-items:baseline}
+header {border-bottom:1px solid #abc0c1; padding-bottom:3mm; margin-bottom:7mm}
+footer {border-top:1px solid #abc0c1; padding-top:3mm; margin-top:auto}
+main {font:11.25pt/1.52 Georgia,'Times New Roman',serif; padding-bottom:5mm}
+h1,h2,p {margin:0} h1 {font:normal 29pt/1.1 Georgia,'Times New Roman',serif; letter-spacing:-.8pt; margin:0 0 5mm; color:#163e45}
+h2 {font:bold 13.6pt/1.26 Georgia,'Times New Roman',serif; margin:5mm 0 1.7mm; color:#163e45}
+p + p {margin-top:2.5mm} .math {text-align:center; font:italic 13pt/1.35 Georgia,'Times New Roman',serif; margin:3mm 0;color:#153f45}
+.result {margin:4mm 0 5mm; padding:3mm 5mm; border-left:2.5pt solid #27666c; background:#f2f6f5}
+.ref {font:9.6pt/1.42 Arial,sans-serif}
+a {color:#25565c; text-decoration:underline} code {font:9.4pt Menlo,Consolas,monospace}
+small {font:9pt Arial,sans-serif} sub,sup {font-size:73%; line-height:0}
+@media print { html,body{background:white} .sheet{margin:0;height:297mm;min-height:0;break-after:page} .sheet:last-child{break-after:auto} }
+</style></head><body>
+<article class="sheet"><header><span>Spectral graph theory</span><time>26 November 2026</time></header>
+<main>
+<h1>A positive-density spectral set for the common-divisor graph</h1>
+<p>In an April 1994 note following item 470 of <i>Written on the Wall</i>, Siemion Fajtlowicz asked whether a spectral set of positive density exists [1]. We give an explicit example. Its defining eigenvalue equality holds at every finite cutoff, and its natural density is exactly one half.</p>
+<h2>The question</h2>
+<p>For a set <i>S</i> of integers greater than one, write <i>S</i>(<i>n</i>) for its elements at most <i>n</i>. Form the simple graph on <i>S</i>(<i>n</i>) by joining distinct <i>a</i> and <i>b</i> whenever gcd(<i>a</i>, <i>b</i>) &gt; 1. Let η(<i>n</i>) count the nonnegative eigenvalues of its real adjacency matrix, with multiplicity. Write π(<i>n</i>) for the number of primes at most <i>n</i>. Fajtlowicz calls <i>S</i> spectral if it contains every prime and η(<i>n</i>) = π(<i>n</i>) for every <i>n</i>.</p>
+<div class="result"><b>Theorem.</b> The set of all positive even integers together with all primes is spectral and has natural density 1/2.</div>
+<h2>Proof of the eigenvalue equality</h2>
+<p>Take <i>n</i> ≥ 2. The vertex set is the union of the primes <i>P</i> and the positive evens <i>E</i> up to <i>n</i>. They have precisely one common vertex, the prime 2. Put <i>p</i> = |<i>P</i>|, <i>e</i> = |<i>E</i>|, and <i>N</i> = <i>p</i> + <i>e</i> − 1. Let <i>A</i> denote the adjacency matrix and set <i>Q</i>(<i>x</i>) = <i>x</i><sup>T</sup><i>Ax</i>.</p>
+<p>Distinct primes are coprime, so <i>Q</i> vanishes on the <i>p</i>-dimensional coordinate subspace supported on <i>P</i>. Its intersection with the span of the negative eigenvectors is zero. The dimension formula therefore gives η(<i>n</i>) ≥ <i>p</i>.</p>
+<p>All evens share the factor 2, so the principal matrix on <i>E</i> has ones off the diagonal and zeros on it. For a vector supported on <i>E</i> this gives</p>
+<div class="math">Q(x) = (∑<sub>i ∈ E</sub> x<sub>i</sub>)<sup>2</sup> − ∑<sub>i ∈ E</sub> x<sub>i</sub><sup>2</sup>.</div>
+<p>Imposing coordinate sum zero leaves a subspace of dimension <i>e</i> − 1 on which <i>Q</i> is strictly negative away from zero. Its intersection with the nonnegative eigenspace is zero. Hence η(<i>n</i>) ≤ <i>N</i> − (<i>e</i> − 1) = <i>p</i>. The two bounds coincide. At cutoffs 0 and 1 the graph is empty, and both counts are zero.</p>
+</main><footer><span>Fajtlowicz’s spectral-set question</span><span>1 / 2</span></footer></article>
+<article class="sheet"><header><span>A positive-density spectral set</span><span>Proof and sources</span></header>
+<main>
+<h2>Natural density</h2>
+<p>For every <i>n</i> ≥ 2, counting the two sets and removing their one shared element gives the exact formula</p>
+<div class="math">|S(n)| = ⌊n/2⌋ + π(n) − 1.</div>
+<p>Divide by <i>n</i>. The first term tends to 1/2, and π(<i>n</i>)/<i>n</i> tends to zero by the prime number theorem. The correction 1/<i>n</i> also tends to zero. Thus the limit defining natural density exists and equals 1/2. Together with the eigenvalue equality, this proves the theorem.</p>
+<h2>A cutoff where zero matters</h2>
+<p>At <i>n</i> = 10 the primes are {2, 3, 5, 7} and the evens are {2, 4, 6, 8, 10}. There are eight vertices. The four prime coordinates force at least four nonnegative eigenvalues. The zero-sum subspace on the five evens forces at least four negative eigenvalues. Thus exactly four eigenvalues are nonnegative. The isolated vertex 7 contributes a zero eigenvalue counted among those four.</p>
+<h2>Formal statement</h2>
+<p>The accompanying Lean 4 file defines the vertices as actual integers, constructs the adjacency matrix, and counts its real eigenvalues with multiplicity. The theorem <code>positive_density_spectral_set</code> asserts existence, spectrality at every cutoff, and the natural-density limit. The explicit witness and its two properties also have separate declarations.</p>
+<h2>Historical scope</h2>
+<p>The dated note following entry 470 contains two questions. This theorem answers the one about positive density. The neighboring question asks for an explicit maximal spectral set. Entry 470 itself concerns square-free integers. A search through 26 November 2026 located the original question and related work on these graphs, including [2], but no earlier public proof of this density assertion. Historical priority remains unconfirmed.</p>
+<h2>References</h2>
+<p class="ref">[1] S. Fajtlowicz. <i>Written on the Wall.</i> Comment following item 470, signed April 1994. <a href="https://independencenumber.wordpress.com/wp-content/uploads/2012/08/wow-july2004.pdf">Catalogue, entry 470</a>.</p>
+<p class="ref">[2] R. Jacobs and C. E. Larson. “A Graph Theoretic Formula for the Number of Primes π(n).” <i>Integers</i> 20 (2020), A84. The authors compute the Lovász number of the common-divisor graph. <a href="https://math.colgate.edu/~integers/u84/u84.pdf">Journal article</a>.</p>
+</main><footer><span>Fajtlowicz’s spectral-set question</span><span>2 / 2</span></footer></article>
+</body></html>
