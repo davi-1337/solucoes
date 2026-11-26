@@ -7,15 +7,15 @@ open scoped Matrix Topology
 namespace SpectralSet
 
 variable {V : Type*} [Fintype V] [DecidableEq V]
-private lemma quad_eval (A : Matrix V V ℝ) (x : V → ℝ) :
+lemma quad_eval (A : Matrix V V ℝ) (x : V → ℝ) :
     A.toQuadraticForm' x = x ⬝ᵥ A *ᵥ x := Matrix.toLinearMap₂'_apply' _ _ _
 
 /-- Count real eigenvalues with their multiplicities, including zero. -/
 def nonnegCount {A : Matrix V V ℝ} (h : A.IsHermitian) :=
   {i | 0 ≤ h.eigenvalues i}.ncard
 
-private lemma neg_index {A : Matrix V V ℝ} (h : A.IsHermitian) :
-    sigNeg A.toQuadraticForm' = {i | h.eigenvalues i < 0}.ncard := by
+lemma diagonal_equivalent {A : Matrix V V ℝ} (h : A.IsHermitian) :
+    QuadraticMap.Equivalent (QuadraticMap.weightedSumSquares ℝ h.eigenvalues) A.toQuadraticForm' := by
   let U : Matrix V V ℝ := h.eigenvectorUnitary
   have hs : (star U) = Uᵀ := Matrix.conjTranspose_eq_transpose_of_trivial _
   have hL : Uᵀ * U = 1 := hs ▸ Unitary.coe_star_mul_self h.eigenvectorUnitary
@@ -28,8 +28,6 @@ private lemma neg_index {A : Matrix V V ℝ} (h : A.IsHermitian) :
       invFun := fun x => Uᵀ *ᵥ x
       left_inv := fun x => by change Uᵀ *ᵥ U *ᵥ x = x; rw [mulVec_mulVec, hL, one_mulVec]
       right_inv := fun x => by change U *ᵥ Uᵀ *ᵥ x = x; rw [mulVec_mulVec, hR, one_mulVec] }
-  apply QuadraticForm.sigNeg_of_equiv_weightedSumSquares
-  apply QuadraticMap.Equivalent.symm
   refine ⟨{ e with map_app' := ?_ }⟩
   intro x
   change A.toQuadraticForm' (U *ᵥ x) = _
@@ -37,14 +35,18 @@ private lemma neg_index {A : Matrix V V ℝ} (h : A.IsHermitian) :
     mulVec_mulVec, mulVec_mulVec, hd]
   simp [QuadraticMap.weightedSumSquares_apply, dotProduct, Matrix.mulVec_diagonal, mul_comm, mul_assoc]
 
-private lemma count_add_sigNeg {A : Matrix V V ℝ} (h : A.IsHermitian) :
+private lemma neg_index {A : Matrix V V ℝ} (h : A.IsHermitian) :
+    sigNeg A.toQuadraticForm' = {i | h.eigenvalues i < 0}.ncard :=
+  QuadraticForm.sigNeg_of_equiv_weightedSumSquares (diagonal_equivalent h).symm
+
+lemma count_add_sigNeg {A : Matrix V V ℝ} (h : A.IsHermitian) :
     nonnegCount h + sigNeg A.toQuadraticForm' = Fintype.card V := by
   rw [neg_index h, nonnegCount]
   convert Set.ncard_add_ncard_compl {i | 0 ≤ h.eigenvalues i} using 1 <;> simp [Set.compl_ofPred]
 
 
 /-- An independent set gives a zero restriction of the adjacency form. -/
-private lemma independent_bound {A : Matrix V V ℝ} (h : A.IsHermitian)
+lemma independent_bound {A : Matrix V V ℝ} (h : A.IsHermitian)
     (P : Set V) (hP : ∀ i ∈ P, ∀ j ∈ P, A i j = 0) :
     P.ncard ≤ nonnegCount h := by
   have hz : ∀ x ∈ Pi.spanSubset ℝ P, (-A.toQuadraticForm') x ≤ 0 := by
@@ -171,7 +173,7 @@ private lemma prefix_card {n : ℕ} (hn : 2 ≤ n) :
   rwa [← prefix_eq, intersection_eq hn, card_singleton, Nat.primesLE_card_eq_primeCounting,
     evens, Nat.Ioc_filter_dvd_card_eq_div] at h
 
-private lemma inside_card {a s : Finset ℕ} (ha : a ⊆ s) :
+lemma inside_card {a s : Finset ℕ} (ha : a ⊆ s) :
     ({i : ↥s | i.val ∈ a} : Set ↥s).ncard = a.card := by
   rw [← Set.ncard_image_of_injective _ (Subtype.val_injective)]
   have he : Subtype.val '' {i : ↥s | i.val ∈ a} = (a : Set ℕ) := by

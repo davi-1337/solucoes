@@ -1,8 +1,9 @@
 name = "spectralset"
-defaultTargets = ["Solution"]
+defaultTargets = ["AllProofs"]
 [[require]]
 name = "mathlib"
 scope = "leanprover-community"
 rev = "v4.37.0-rc1"
 [[lean_lib]]
-name = "Solution"
+name = "AllProofs"
+roots = ["Solution", "EvenDistance", "EvenAsymptotic", "SpectralGreedy", "MaximalSpectral", "AllProofs"]
