@@ -4,6 +4,8 @@
 - [Even-distance weights in the coprime graph](even-distance/note.md)
 - [An effective maximal spectral set](maximal-spectral-set/note.md)
 
+- [Prescribed densities, continuum multiplicity and oscillation](spectral-densities/note.md) · [PDF](spectral-densities/note.pdf)
+
 The notes identify their historical sources and distinguish mathematical proofs from historical priority claims.
 
 ## Formal verification

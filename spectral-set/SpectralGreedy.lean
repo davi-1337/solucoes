@@ -63,7 +63,7 @@ private theorem include_form {s t : Finset ℕ} (hst : s ⊆ t) :
     change (D *ᵥ x) ⬝ᵥ adjacency t *ᵥ (D *ᵥ x) = _
     rw [dotProduct_comm, ← dotProduct_transpose_mulVec, mulVec_mulVec, mulVec_mulVec, hd]
 
-private theorem indices_mono {s t : Finset ℕ} (hst : s ⊆ t) :
+theorem indices_mono {s t : Finset ℕ} (hst : s ⊆ t) :
     eta s ≤ eta t ∧ sigNeg (adjacency s).toQuadraticForm' ≤ sigNeg (adjacency t).toQuadraticForm' := by
   obtain ⟨f, hf, hq⟩ := include_form hst
   constructor
@@ -87,7 +87,7 @@ private theorem indices_mono {s t : Finset ℕ} (hst : s ⊆ t) :
     have hb := le_sigNeg_of_negDef (Q := (adjacency t).toQuadraticForm') hh
     rwa [← (W.equivMapOfInjective f hf).finrank_eq,hw] at hb
 
-private theorem primes_bound {s : Finset ℕ} {n : ℕ} (hs : n.primesLE ⊆ s) :
+theorem primes_bound {s : Finset ℕ} {n : ℕ} (hs : n.primesLE ⊆ s) :
     n.primeCounting ≤ eta s := by
   let P : Set ↥s := {i | i.val ∈ n.primesLE}
   have h := independent_bound (adjacency_hermitian s) P (by

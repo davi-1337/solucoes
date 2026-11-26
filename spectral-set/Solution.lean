@@ -245,7 +245,7 @@ theorem witness_spectral : IsSpectral witness := by
 def HasNaturalDensity (S : Set ℕ) (d : ℝ) : Prop :=
   Tendsto (fun n : ℕ => ((initialSegment S n).card : ℝ) / (n : ℝ)) atTop (𝓝 d)
 
-private lemma prime_density_zero :
+lemma prime_density_zero :
     Tendsto (fun n : ℕ => (n.primeCounting : ℝ) / n) atTop (𝓝 0) := by
   have he := Nat.isEquivalent_primeCounting.div
     (IsEquivalent.refl : (fun x : ℝ => x) ~[atTop] (fun x : ℝ => x))
